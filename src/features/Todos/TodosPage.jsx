@@ -27,13 +27,14 @@ function TodosPage({token}){
           setTodoList(list.tasks)
         } catch (error){
           console.error(error.message);
+          setError('Fetch Failed');
         } finally{
           setIsTodoListLoading(false);
         }
       })();
       }
 
-    }, []);
+    }, [token]);
 
   async function addTodo(todoTitle) {
     const newTodo = {
@@ -54,10 +55,8 @@ function TodosPage({token}){
 
     if(!response.ok){
       setError('Error Has Occurred with Adding Task');
-      console.log('hi')
-      console.log(token)
 
-      setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? null : todo))
+      setTodoList(previous => previous.filter(todo => todo.id !== newTodo.id))
 
     }
 
@@ -75,7 +74,6 @@ function TodosPage({token}){
       todo.id == id ? {...todo, isCompleted: true} : todo
     );
     setTodoList(updatedtodoList);
-    console.log(originalTodo)
 
     setIsTodoListLoading(true); 
     const response = await fetch(`/api/tasks/${id}`, {
@@ -87,13 +85,11 @@ function TodosPage({token}){
 
      if(!response.ok){
       setError('Error Has Occurred with Completing Task');
-      console.log('hi')
-      console.log(token)
-
+ 
       setTodoList(todoList.map(todo => todo.id == id ? originalTodo : todo));
     }
 
-    console.log(response.status)
+   
     setIsTodoListLoading(false);
   }
 
@@ -114,20 +110,21 @@ function TodosPage({token}){
 
      if(!response.ok){
       setError('Error Has Occurred with Updating Task');
-      console.log('hi')
-      console.log(token)
+
 
       setTodoList(todoList.map(todo => todo.id == editedTodo.id ?  originalTodo : todo));
     }
     
-    console.log(response.status)
     setIsTodoListLoading(false);
 
   }
 
+  function handleDismiss(){
+    setError('');
+  }
   return (
   <>
-    <div>{error}</div>
+    <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <TodoForm onAddTodo={addTodo} />
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} />

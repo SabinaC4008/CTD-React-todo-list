@@ -48,15 +48,17 @@ function Logon({onSetEmail, onSetToken}){
         id="email"
         onChange={handleEmailChange}
         value={email}
+        required
       />
         
 
-      <label htmlFor="passsword">Password </label>
+      <label htmlFor="password">Password </label>
       <input 
         type="text"
         id="password"
         onChange={handlePasswordChange}
         value={password}
+        required
       />
 
       <button type="sumbit" disabled={isLoggingOn}>{isLoggingOn ? ('Logging On'): ('Log In')}</button>

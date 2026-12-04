@@ -15,7 +15,7 @@ function TodosPage({token}){
         try{
           setIsTodoListLoading(true); 
           const response = await fetch(`/api/tasks?page=0&limit=99`, {
-            header: {'X-CSRF-TOKEN': token,},
+            headers: {'X-CSRF-TOKEN': token,},
             credentials: 'include',
           });
           if(response.status === 401){
@@ -24,9 +24,9 @@ function TodosPage({token}){
             throw new Error(response.status)
           }
           const list = await response.json();
-          setTodoList(list.message)
+          setTodoList(list.tasks)
         } catch (error){
-          console.error(error);
+          console.error(error.message);
         } finally{
           setIsTodoListLoading(false);
         }
@@ -46,29 +46,89 @@ function TodosPage({token}){
     setIsTodoListLoading(true); 
     const response = await fetch(`/api/tasks?page=0&limit=99`, {
       method: 'POST',
-      header: {'X-CSRF-TOKEN': token, 'Content-Type': 'application/json'},
+      body: JSON.stringify({title: todoTitle, isCompleted: false}),
+      headers: {'X-CSRF-TOKEN': token, 'Content-Type': 'application/json'},
       credentials: 'include',
-      body: JSON.stringify({title: todoList, isCompleted: false})
     });
 
-    if(!response){
-      setError('Nope')
+
+    if(!response.ok){
+      setError('Error Has Occurred with Adding Task');
+      console.log('hi')
+      console.log(token)
+
+      setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? null : todo))
+
     }
 
+    const data = await response.json()
+  
+    setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo))
+
+    setIsTodoListLoading(false);
   }
-  function completeTodo(id){
+
+  async function completeTodo(id){
+    const originalTodo = todoList.find(todo => todo.id === id);
+
     const updatedtodoList = todoList.map(todo => 
       todo.id == id ? {...todo, isCompleted: true} : todo
     );
     setTodoList(updatedtodoList);
+    console.log(originalTodo)
+
+    setIsTodoListLoading(true); 
+    const response = await fetch(`/api/tasks/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({title: originalTodo.title, isCompleted: !originalTodo.isCompleted}),
+      headers: {'X-CSRF-TOKEN': token, 'Content-Type': 'application/json'},
+      credentials: 'include',
+    });
+
+     if(!response.ok){
+      setError('Error Has Occurred with Completing Task');
+      console.log('hi')
+      console.log(token)
+
+      setTodoList(todoList.map(todo => todo.id == id ? originalTodo : todo));
+    }
+
+    console.log(response.status)
+    setIsTodoListLoading(false);
   }
-  function updateTodo(editedTodo){
+
+
+  async function updateTodo(editedTodo){
+    const originalTodo = todoList.find(todo => todo.id === editedTodo.id);
+
     const updateTodos = todoList.map(todo => todo.id == editedTodo.id ? editedTodo : todo);
     setTodoList(updateTodos);
+
+    setIsTodoListLoading(true); 
+    const response = await fetch(`/api/tasks/${editedTodo.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({title: editedTodo.title, isCompleted: editedTodo.isCompleted}),
+      headers: {'X-CSRF-TOKEN': token, 'Content-Type': 'application/json'},
+      credentials: 'include',
+    });
+
+     if(!response.ok){
+      setError('Error Has Occurred with Updating Task');
+      console.log('hi')
+      console.log(token)
+
+      setTodoList(todoList.map(todo => todo.id == editedTodo.id ?  originalTodo : todo));
+    }
+    
+    console.log(response.status)
+    setIsTodoListLoading(false);
+
   }
 
   return (
   <>
+    <div>{error}</div>
+    <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <TodoForm onAddTodo={addTodo} />
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} />
   </>

@@ -12,7 +12,7 @@ function Logon({onSetEmail, onSetToken}){
       event.preventDefault(); 
       const response = await fetch('/api/users/logon', {
         method: 'POST', 
-        header: {'Content-Type' : 'application/json'},
+        headers: {'Content-Type' : 'application/json'},
         credentials: 'include', 
         body: JSON.stringify({email, password})
       }); 

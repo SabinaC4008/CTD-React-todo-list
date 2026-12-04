@@ -10,21 +10,14 @@ function Logon({onSetEmail, onSetToken}){
     setIsLoggingOn(true);
     try {
       event.preventDefault(); 
-      setIsLoggingOn(true);
       const response = await fetch('/api/users/logon', {
         method: 'POST', 
         header: {'Content-Type' : 'application/json'},
         credentials: 'include', 
         body: JSON.stringify({email, password})
-        }); 
-
-      if(response === 200){
-        onSetEmail; 
-        onSetToken; 
-      }
+      }); 
       
       const data = await response.json(); 
-
 
       if(response.status === 200 && data.email && data.csrfToken){
         onSetEmail(data.email);

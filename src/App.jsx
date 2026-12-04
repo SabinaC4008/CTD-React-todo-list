@@ -9,7 +9,7 @@ import { useState } from "react";
 
 function App() {
   const [email, setEmail] = useState('');
-  const [token, setToken] = useState('a');
+  const [token, setToken] = useState('');
 
   return (
     <div>

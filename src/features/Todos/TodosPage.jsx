@@ -35,13 +35,26 @@ function TodosPage({token}){
 
     }, []);
 
-  function addTodo(todoTitle) {
+  async function addTodo(todoTitle) {
     const newTodo = {
       id: Date.now(), 
       title: todoTitle, 
       isCompleted: false
     };
     setTodoList(previous => [newTodo, ...previous]);
+
+    setIsTodoListLoading(true); 
+    const response = await fetch(`/api/tasks?page=0&limit=99`, {
+      method: 'POST',
+      header: {'X-CSRF-TOKEN': token, 'Content-Type': 'application/json'},
+      credentials: 'include',
+      body: JSON.stringify({title: todoList, isCompleted: false})
+    });
+
+    if(!response){
+      setError('Nope')
+    }
+
   }
   function completeTodo(id){
     const updatedtodoList = todoList.map(todo => 

@@ -28,6 +28,7 @@ function TodosPage({token}){
             const paramsObject = {
               sortBy,
               sortDirection,
+              limit: 100
             };
             if(debouncedFilterTerm){
               paramsObject.find = debouncedFilterTerm;
@@ -168,7 +169,6 @@ function TodosPage({token}){
 
   const invalidateCache = useCallback(() => {
     setDataVersion(prev => prev + 1); 
-    console.log('Invalidating memo cache after todo mutation')
   }, []);
 
   const handleReset = () => {

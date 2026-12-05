@@ -1,40 +1,57 @@
 import TodoForm from './TodoForm.jsx';
 import TodoList from './TodoList/TodoList.jsx';
+import SortBy from '../../shared/SortBy.jsx';
 import { useEffect, useState } from 'react';
-
+import useDebounce from '../../utils/useDebounce.js';
+import FilterInput from '../../shared/FilterInput.jsx';
 
 function TodosPage({token}){
   const [todoList, setTodoList] = useState([]); 
   const [error, setError] = useState(''); 
   const [isTodoListLoading, setIsTodoListLoading ] = useState(false); 
+  const [sortBy, setSortBy] = useState('createdAt'); 
+  const [sortDirection, setSortDirection] = useState('desc');
+
+  const [filterTerm, setFilterTerm] = useState(''); 
+  const debouncedFilterTerm = useDebounce(filterTerm, 300);
+
+
 
   useEffect(
     () => {
       if(token){
         (async function fetchTodos(){
-        try{
-          setIsTodoListLoading(true); 
-          const response = await fetch(`/api/tasks?page=0&limit=99`, {
-            headers: {'X-CSRF-TOKEN': token,},
-            credentials: 'include',
-          });
-          if(response.status === 401){
-            throw new Error('Unauthorized'); 
-          } else if (response.status !== 200){
-            throw new Error(response.status)
+          try{
+            const paramsObject = {
+              sortBy,
+              sortDirection,
+            }
+            if(debouncedFilterTerm){
+              paramsObject.find = debouncedFilterTerm;
+            }
+            const params = new URLSearchParams(paramsObject);
+            setIsTodoListLoading(true); 
+            const response = await fetch(`/api/tasks?${params}`, {
+              headers: {'X-CSRF-TOKEN': token,},
+              credentials: 'include',
+            });
+            if(response.status === 401){
+              throw new Error('Unauthorized'); 
+            } else if (response.status !== 200){
+              throw new Error(response.status)
+            }
+            const list = await response.json();
+            setTodoList(list.tasks)
+          } catch (error){
+            console.error(error.message);
+            setError('Fetch Failed');
+          } finally{
+            setIsTodoListLoading(false);
           }
-          const list = await response.json();
-          setTodoList(list.tasks)
-        } catch (error){
-          console.error(error.message);
-          setError('Fetch Failed');
-        } finally{
-          setIsTodoListLoading(false);
-        }
-      })();
+        })();
       }
 
-    }, [token]);
+    }, [token, sortBy, sortDirection, debouncedFilterTerm]);
 
   async function addTodo(todoTitle) {
     const newTodo = {
@@ -122,10 +139,25 @@ function TodosPage({token}){
   function handleDismiss(){
     setError('');
   }
+
+  function sortHandler (event){
+    setSortBy(event.target.value)
+  }
+
+  const sortDirectionHandler = (event) => {
+    setSortDirection(event.target.value)
+  }
+
+  function handleFilterChange(update){
+    setFilterTerm(update)
+  }
+
   return (
   <>
     <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
+    <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={sortHandler} onSortDirectionChange={sortDirectionHandler} />
+    <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
     <TodoForm onAddTodo={addTodo} />
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} />
   </>

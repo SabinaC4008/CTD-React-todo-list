@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 
 export default function useDebounce(value, delay){
-  const [deboundValue, setDeboundValue] = useState(value); 
+  const [debouncedValue, setDebouncedValue] = useState(value); 
+  
   useEffect(() => {
-
-    const timeID = setTimeout(() => {
-      setDeboundValue(value);
+    const timeoutId = setTimeout(() => {
+      setDebouncedValue(value);
     }, delay)
 
     return () => {
-      clearTimeout(timeID);
-    }
+      clearTimeout(timeoutId);
+    };
   },[value, delay]);
 
-  return deboundValue;
+  return debouncedValue;
 }

@@ -1,7 +1,7 @@
 import TodoForm from './TodoForm.jsx';
 import TodoList from './TodoList/TodoList.jsx';
 import SortBy from '../../shared/SortBy.jsx';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import useDebounce from '../../utils/useDebounce.js';
 import FilterInput from '../../shared/FilterInput.jsx';
 
@@ -15,6 +15,9 @@ function TodosPage({token}){
   const [filterTerm, setFilterTerm] = useState(''); 
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
+  const [dataVersion, setDataVersion] = useState(0); 
+  const [filterError, setFilterError] = useState('');
+
 
 
   useEffect(
@@ -25,7 +28,7 @@ function TodosPage({token}){
             const paramsObject = {
               sortBy,
               sortDirection,
-            }
+            };
             if(debouncedFilterTerm){
               paramsObject.find = debouncedFilterTerm;
             }
@@ -39,12 +42,16 @@ function TodosPage({token}){
               throw new Error('Unauthorized'); 
             } else if (response.status !== 200){
               throw new Error(response.status)
-            }
+            } 
             const list = await response.json();
-            setTodoList(list.tasks)
+            setTodoList(list.tasks);
+            setFilterError('');
           } catch (error){
-            console.error(error.message);
-            setError('Fetch Failed');
+            if(debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc'){
+              setFilterError(`Error filtering/sorting todos: ${error.message}`);
+            } else{
+              setError(`Error fetching todos: ${error.message} `);
+            }
           } finally{
             setIsTodoListLoading(false);
           }
@@ -52,6 +59,9 @@ function TodosPage({token}){
       }
 
     }, [token, sortBy, sortDirection, debouncedFilterTerm]);
+
+
+
 
   async function addTodo(todoTitle) {
     const newTodo = {
@@ -80,9 +90,12 @@ function TodosPage({token}){
     const data = await response.json()
   
     setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo))
-
+    invalidateCache();
     setIsTodoListLoading(false);
   }
+
+
+
 
   async function completeTodo(id){
     const originalTodo = todoList.find(todo => todo.id === id);
@@ -106,9 +119,12 @@ function TodosPage({token}){
       setTodoList(todoList.map(todo => todo.id == id ? originalTodo : todo));
     }
 
-   
+    invalidateCache();
     setIsTodoListLoading(false);
   }
+
+
+
 
 
   async function updateTodo(editedTodo){
@@ -127,11 +143,9 @@ function TodosPage({token}){
 
      if(!response.ok){
       setError('Error Has Occurred with Updating Task');
-
-
       setTodoList(todoList.map(todo => todo.id == editedTodo.id ?  originalTodo : todo));
     }
-    
+    invalidateCache();
     setIsTodoListLoading(false);
 
   }
@@ -152,14 +166,30 @@ function TodosPage({token}){
     setFilterTerm(update)
   }
 
+  const invalidateCache = useCallback(() => {
+    setDataVersion(prev => prev + 1); 
+    console.log('Invalidating memo cache after todo mutation')
+  }, []);
+
+  const handleReset = () => {
+    setFilterTerm('');
+    setSortBy('createdAt');
+    setSortDirection('desc');
+    setFilterError('');
+  }
+
   return (
   <>
     <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={sortHandler} onSortDirectionChange={sortDirectionHandler} />
+    {filterError && <div><p>{filterError}</p>
+      <button onClick={() => {setFilterError('')}}>Clear Filter Error</button>
+      <button onClick={handleReset}>Reset Filters</button>
+    </div>}
     <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
     <TodoForm onAddTodo={addTodo} />
-    <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} />
+    <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion}/>
   </>
   );
 }

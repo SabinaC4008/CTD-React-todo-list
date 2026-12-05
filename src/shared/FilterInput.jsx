@@ -6,7 +6,7 @@ export default function FilterInput({filterTerm, onFilterChange}){
           id='filterInput'
           type="text"
           value={filterTerm}
-          onChange={onFilterChange}
+          onChange={(event) => {onFilterChange(event.target.value)}}
           placeholder='Search by title...'
         />
       </label>

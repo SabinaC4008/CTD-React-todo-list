@@ -7,11 +7,11 @@ import {useAuth} from './contexts/AuthContext';
 
 
 function App() {
-  const authorization = useAuth();
+  const {isAuthenticated} = useAuth();
   return (
     <div>
       <Header/>
-      {authorization.isAuthenticated ? 
+      { isAuthenticated ? 
       (<TodosPage />) : (<Logon />)}
     </div>
   );

@@ -88,7 +88,8 @@ function TodosPage({token}){
     };
     
     dispatch({
-      type: TODO_ACTIONS.ADD_TODO_START, 
+      type: TODO_ACTIONS.ADD_TODO_START,
+      todoList:   todoList => [newTodo, ...todoList], 
       payload: {
         todoList: todoList => [newTodo, ...todoList]
       }
@@ -106,7 +107,8 @@ function TodosPage({token}){
     if(!response.ok){
       dispatch(
         {
-          type: TODO_ACTIONS.ADD_TODO_ERROR, 
+          type: TODO_ACTIONS.ADD_TODO_ERROR,
+          todoList: originalTodo, 
           payload: {
             message: `Error Has Occurred with Adding Task`, 
             todoList: originalTodo

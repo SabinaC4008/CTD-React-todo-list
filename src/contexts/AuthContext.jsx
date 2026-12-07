@@ -17,16 +17,14 @@ export function AuthProvider({ children }) {
   
   const login = async (userEmail, password) => {
     console.log('login entered')
-    console.log(userEmail, password);
     try{
-      console.log(userEmail, password);
       const options = {
         method: 'POST', 
         headers: {'Content-Type' : 'application/json'},
         credentials: 'include', 
         body: JSON.stringify({ email: userEmail, password})
       };
-
+      console.log(userEmail, password);
       const response = await fetch('/api/users/logon', options);
       console.log('fetch 1')
       const data = await response.json();

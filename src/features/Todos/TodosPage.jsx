@@ -89,7 +89,7 @@ function TodosPage(){
       isCompleted: false
     };
 
-    const newTodoList = todoList => [newTodo, ...todoList]
+    const newTodoList = (todoList) => {[newTodo, ...todoList]}
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_START,
       todoList:   newTodoList, 
@@ -127,6 +127,7 @@ function TodosPage(){
 
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
+      todoList: data.tasks,
       payload: {
         todoList: data, 
       }

@@ -89,7 +89,7 @@ function TodosPage(){
       isCompleted: false
     };
 
-    const newTodoList = (todoList) => {[newTodo, ...todoList]}
+    const newTodoList = (todoList) => {return [newTodo, ...todoList]}
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_START,
       todoList:   newTodoList, 
@@ -117,21 +117,23 @@ function TodosPage(){
             todoList: originalTodo
           }
         }
-      );
+      )
+      } else {
+        const data = await response.json()
+
+        dispatch({
+          type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
+          todoList: data.tasks,
+          payload: {
+            todoList: data, 
+          }
+        })
       //setError('Error Has Occurred with Adding Task');
       //setTodoList(previous => previous.filter(todo => todo.id !== newTodo.id))
 
     }
 
-    const data = await response.json()
-
-    dispatch({
-      type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
-      todoList: data.tasks,
-      payload: {
-        todoList: data, 
-      }
-    })
+    
     //setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo))
     //invalidateCache();
     //setIsTodoListLoading(false);
@@ -174,11 +176,11 @@ function TodosPage(){
         }
       });
 
+    } else {
+      dispatch({
+        type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS
+      });
     }
-
-    dispatch({
-      type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS
-    });
 
     //invalidateCache();
     //setIsTodoListLoading(false);
@@ -213,14 +215,17 @@ function TodosPage(){
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR, 
         todoList: originalTodo,
-        message: 'Error Has Occurred with Updating Task',
+        payload: {
+          message: 'Error Has Occurred with Updating Task'
+        },
+      }); 
+    } else {
+      dispatch({
+        type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
       }); 
     }
     //invalidateCache();
     //setIsTodoListLoading(false);
-    dispatch({
-      type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
-    }); 
 
   }
 

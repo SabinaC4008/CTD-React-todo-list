@@ -89,11 +89,12 @@ function TodosPage(){
       isCompleted: false
     };
 
+    const newTodoList = todoList => [newTodo, ...todoList]
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_START,
-      todoList:   todoList => [newTodo, ...todoList], 
+      todoList:   newTodoList, 
       payload: {
-        todoList: todoList => [newTodo, ...todoList]
+        todoList: newTodoList
       }
     })
     //setIsTodoListLoading(true); 

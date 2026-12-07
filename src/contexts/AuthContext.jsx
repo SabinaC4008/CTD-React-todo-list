@@ -65,17 +65,29 @@ export function AuthProvider({ children }) {
         headers: {'Content-Type' : 'application/json', Authorization: `Bearer ${token}`}
       }
 
-      await fetch('/api/users/logoff', options)
-
+      const response = await fetch('/api/users/logoff', options)
+  
+      const data = await response.json();
+      if (response.status === 200) {
+        setEmail(''); 
+        setToken(''); 
+        return { 
+          success: true 
+        };
+      } else {
+        setEmail(''); 
+        setToken(''); 
+        return {
+          success: false,
+          error: `Logout failed: ${data?.message}`
+        };
+      }
     } catch (error) {
       return { 
         success: false, 
         error: 'Network error during logout'
       }
     }
-
-    setEmail(''); 
-    setToken(''); 
 
   }
   // Context value object

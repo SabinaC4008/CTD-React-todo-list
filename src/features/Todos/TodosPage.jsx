@@ -5,8 +5,9 @@ import { useEffect, useState, useCallback, useReducer } from 'react';
 import useDebounce from '../../utils/useDebounce.js';
 import FilterInput from '../../shared/FilterInput.jsx';
 import { initialTodoState, TODO_ACTIONS, todoReducer } from '../../reducers/todoReducer.js';
+import { useAuth } from '../../contexts/AuthContext.jsx';
 
-function TodosPage({token}){
+function TodosPage(){
   const [state, dispatch] = useReducer(todoReducer, initialTodoState); 
   const {
     todoList,
@@ -20,6 +21,7 @@ function TodosPage({token}){
   } = state;
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
+  const {token} = useAuth();
 
 
   useEffect(
@@ -86,7 +88,7 @@ function TodosPage({token}){
       title: todoTitle, 
       isCompleted: false
     };
-    
+
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_START,
       todoList:   todoList => [newTodo, ...todoList], 

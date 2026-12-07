@@ -10,11 +10,12 @@ function Logon(){
   const {login} = useAuth();
 
   async function handleSumbit(event){
+    event.preventDefault();
     setIsLoggingOn(true);
     try {
       console.log('Logon file enetered', email, password)
       const data = await login(email, password); 
-      console.log(hi, data);
+      console.log('hi', data);
     } catch (error) {
       setAuthError(`Error: ${error.name} | ${error.message}`);
     } finally{

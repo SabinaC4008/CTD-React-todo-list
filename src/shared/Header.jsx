@@ -1,7 +1,14 @@
+import {useAuth} from '../contexts/AuthContext';
+import Logoff from '../features/Logoff';
+
 function Header(){
-  //add loggoff component 
+  const {isAuthenticated} = useAuth();
   return (
-    <h1>Todo List</h1>
+    <>
+     <h1>Todo List</h1>
+      {isAuthenticated ? (<Logoff></Logoff>) : ''}
+    </>
+    
   );
 }
 

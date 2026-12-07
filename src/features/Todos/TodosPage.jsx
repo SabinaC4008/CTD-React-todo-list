@@ -144,7 +144,7 @@ function TodosPage(){
 
   async function completeTodo(id){
     const originalTodo = todoList.find(todo => todo.id === id);
-
+    const originalTodoList = todoList; 
     const updatedtodoList = todoList.map(todo => 
       todo.id == id ? {...todo, isCompleted: true} : todo
     );
@@ -169,10 +169,10 @@ function TodosPage(){
       //setTodoList(todoList.map(todo => todo.id == id ? originalTodo : todo));
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR, 
-        todoList: originalTodo,
+        todoList: originalTodoList,
         payload: {
           message: 'Error Has Occurred with Completing Task', 
-          todoList: originalTodo,
+          todoList: originalTodoList,
         }
       });
 
@@ -192,6 +192,7 @@ function TodosPage(){
 
   async function updateTodo(editedTodo){
     const originalTodo = todoList.find(todo => todo.id === editedTodo.id);
+    const originalTodoList = todoList; 
 
     const updateTodos = todoList.map(todo => todo.id == editedTodo.id ? editedTodo : todo);
     //setTodoList(updateTodos);
@@ -214,7 +215,7 @@ function TodosPage(){
       //setTodoList(todoList.map(todo => todo.id == editedTodo.id ?  originalTodo : todo));
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR, 
-        todoList: originalTodo,
+        todoList: originalTodoList,
         payload: {
           message: 'Error Has Occurred with Updating Task'
         },

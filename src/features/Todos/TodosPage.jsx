@@ -26,7 +26,6 @@ function TodosPage({token}){
           const list = await response.json();
           setTodoList(list.tasks)
         } catch (error){
-          console.error(error.message);
           setError('Fetch Failed');
         } finally{
           setIsTodoListLoading(false);

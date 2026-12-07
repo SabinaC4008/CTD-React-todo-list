@@ -1,4 +1,5 @@
-function Header({token, onSetToken, onSetEmail}){
+function Header(){
+  //add loggoff component 
   return (
     <h1>Todo List</h1>
   );

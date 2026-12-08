@@ -1,30 +1,21 @@
 import { useState } from "react";
+import { useAuth } from '../contexts/AuthContext';
 
-function Logon({onSetEmail, onSetToken}){
+function Logon(){
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [isLoggingOn, setIsLoggingOn] = useState(false);
 
+  const {login} = useAuth();
+
   async function handleSumbit(event){
+    event.preventDefault();
     setIsLoggingOn(true);
     try {
-      event.preventDefault(); 
-      const response = await fetch('/api/users/logon', {
-        method: 'POST', 
-        headers: {'Content-Type' : 'application/json'},
-        credentials: 'include', 
-        body: JSON.stringify({email, password})
-      }); 
-      
-      const data = await response.json(); 
-
-      if(response.status === 200 && data.email && data.csrfToken){
-        onSetEmail(data.email);
-        onSetToken(data.csrfToken);
-      } else {
-        setAuthError(`Authentication failed: ${data.message}`); 
-      }
+      console.log('Logon file enetered', email, password)
+      const data = await login(email, password); 
+      console.log('hi', data);
     } catch (error) {
       setAuthError(`Error: ${error.name} | ${error.message}`);
     } finally{

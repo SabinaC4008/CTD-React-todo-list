@@ -1,11 +1,12 @@
-import TodoForm from './TodoForm.jsx';
-import TodoList from './TodoList/TodoList.jsx';
-import SortBy from '../../shared/SortBy.jsx';
+import TodoForm from '../features/Todos/TodoForm.jsx';
+import TodoList from '../features/Todos/TodoList/TodoList.jsx';
+import SortBy from '../shared/SortBy.jsx';
 import { useEffect, useState, useCallback, useReducer } from 'react';
-import useDebounce from '../../utils/useDebounce.js';
-import FilterInput from '../../shared/FilterInput.jsx';
-import { initialTodoState, TODO_ACTIONS, todoReducer } from '../../reducers/todoReducer.js';
-import { useAuth } from '../../contexts/AuthContext.jsx';
+import useDebounce from '../utils/useDebounce.js';
+import FilterInput from '../shared/FilterInput.jsx';
+import { initialTodoState, TODO_ACTIONS, todoReducer } from '../reducers/todoReducer.js';
+import { useAuth } from '../contexts/AuthContext.jsx';
+import { Link } from 'react-router';
 
 function TodosPage(){
   const [state, dispatch] = useReducer(todoReducer, initialTodoState); 
@@ -50,6 +51,7 @@ function TodosPage(){
               throw new Error(response.status)
             } 
             const list = await response.json();
+            console.log('todo page', list)
             dispatch({type: TODO_ACTIONS.FETCH_SUCCESS, todoList: list.tasks, payload: {list}})
           } catch (error){
 
@@ -256,6 +258,7 @@ function TodosPage(){
   <>
   {console.log(todoList)}
     <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
+    <Link to='/profile'>Profile</Link>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
     {filterError && <div><p>{filterError}</p>

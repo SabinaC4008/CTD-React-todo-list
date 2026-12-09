@@ -12,7 +12,7 @@ function LoginPage(){
   const navigate = useNavigate(); 
   const location = useLocation(); 
 
-  const from = location.state?.from?.pathname || '/todos'; 
+  const from = location.state || '/todos';
 
   useEffect(() => {
     if (isAuthenticated) {

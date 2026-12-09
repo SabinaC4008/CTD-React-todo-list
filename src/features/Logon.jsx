@@ -13,9 +13,7 @@ function Logon(){
     event.preventDefault();
     setIsLoggingOn(true);
     try {
-      console.log('Logon file enetered', email, password)
-      const data = await login(email, password); 
-      console.log('hi', data);
+      await login(email, password); 
     } catch (error) {
       setAuthError(`Error: ${error.name} | ${error.message}`);
     } finally{

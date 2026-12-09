@@ -12,21 +12,6 @@ export default function Navigation(){
     }
   }
 
-
-  const con = () => {
-    console.log(isAuthenticated)
-    if(isAuthenticated){
-      return <>
-        <li><NavLink to="/todos" style={(isActive) => navLinkStyle(isActive)}>Todos</NavLink></li>
-        <li><NavLink to="/profile" style={(isActive) => navLinkStyle(isActive)}>Profile</NavLink></li>
-      </>
-    } else {
-      return <>
-        <li><NavLink to="/login" style={(isActive) => navLinkStyle(isActive)}>Login</NavLink></li>
-      </>
-    }
-  }
-
   return (
   <>
     <nav>

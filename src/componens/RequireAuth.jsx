@@ -7,7 +7,6 @@ export default function RequireAuth({children}) {
   const location = useLocation(); 
 
   const sendRoute = location.pathname;
-  console.log(sendRoute)
   const {isAuthenticated} = useAuth();
 
   useEffect(() => {

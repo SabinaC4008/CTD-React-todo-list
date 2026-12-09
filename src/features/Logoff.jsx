@@ -11,5 +11,5 @@ export default function Logon(){
       navigate('/login');
     }
   }
-  return (<button onClick={logout}>Log Out</button>);
+  return (<button onClick={handleExit}>Log Out</button>);
 }

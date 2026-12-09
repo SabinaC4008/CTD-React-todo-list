@@ -1,12 +1,13 @@
 import TodoForm from '../features/Todos/TodoForm.jsx';
 import TodoList from '../features/Todos/TodoList/TodoList.jsx';
 import SortBy from '../shared/SortBy.jsx';
-import { useEffect, useState, useCallback, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import useDebounce from '../utils/useDebounce.js';
 import FilterInput from '../shared/FilterInput.jsx';
 import { initialTodoState, TODO_ACTIONS, todoReducer } from '../reducers/todoReducer.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
-import { Link } from 'react-router';
+import { useSearchParams } from "react-router"
+import StatusFilter from '../shared/StatusFilter.jsx';
 
 function TodosPage(){
   const [state, dispatch] = useReducer(todoReducer, initialTodoState); 
@@ -23,6 +24,13 @@ function TodosPage(){
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
   const {token} = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams(); 
+
+  const statusFilter = searchParams.get('status') || 'all';
+  const pageParam = parseInt(searchParams.get('page') ?? '0', 10);
+  const limitParam = parseInt(searchParams.get('limit') ?? '99', 10);
+  const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0;
+  const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99;
 
 
   useEffect(
@@ -33,7 +41,8 @@ function TodosPage(){
             const paramsObject = {
               sortBy,
               sortDirection,
-              limit: 100
+              page: String(page),
+              limit: String(limit)
             };
             if(debouncedFilterTerm){
               paramsObject.find = debouncedFilterTerm;
@@ -45,13 +54,13 @@ function TodosPage(){
               headers: {'X-CSRF-TOKEN': token,},
               credentials: 'include',
             });
+
             if(response.status === 401){
               throw new Error('Unauthorized'); 
             } else if (response.status !== 200){
               throw new Error(response.status)
             } 
             const list = await response.json();
-            console.log('todo page', list)
             dispatch({type: TODO_ACTIONS.FETCH_SUCCESS, todoList: list.tasks, payload: {list}})
           } catch (error){
 
@@ -72,8 +81,6 @@ function TodosPage(){
                 }, 
               }); 
             }
-          } finally{ //might need to delete this
-            //setIsTodoListLoading(false);
           }
         })();
       }
@@ -232,7 +239,13 @@ function TodosPage(){
 
   }
 
-
+  const handlePageChange = (nextPage) => {
+    const safePage = Math.max(0, nextPage);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(safePage));
+    nextParams.set('limit', String(limit));
+    setSearchParams(nextParams);
+  }
 
 
 
@@ -256,7 +269,6 @@ function TodosPage(){
 
   return (
   <>
-  {console.log(todoList)}
     <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
@@ -266,9 +278,14 @@ function TodosPage(){
       });}}>Clear Filter Error</button>
       <button onClick={handleReset}>Reset Filters</button>
     </div>}
+    <StatusFilter />
     <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
     <TodoForm onAddTodo={addTodo} />
-    <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion}/>
+    <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion} statusFilter={statusFilter}/>
+    <div>
+      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0}>Previous</button>
+      <button type='button' onClick={() => handlePageChange(page + 1)}>Next</button>
+    </div>
   </>
   );
 }

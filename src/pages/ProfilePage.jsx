@@ -28,7 +28,7 @@ export default function ProfilePage() {
             }
             const list = await response.json();
             const total = list.tasks.length; 
-            const completed = list.tasks.filter(item => item.isCompleted != true).length;
+            const completed = list.tasks.filter(item => item.isCompleted).length;
             const active = total - completed; 
             setStats({total, completed, active});
           } catch (error){

@@ -27,7 +27,6 @@ export default function ProfilePage() {
               throw new Error('Failed to fetch todos');
             }
             const list = await response.json();
-            console.log(list)
             const total = list.tasks.length; 
             const completed = list.tasks.filter(item => item.isCompleted != true).length;
             const active = total - completed; 

@@ -258,7 +258,6 @@ function TodosPage(){
   <>
   {console.log(todoList)}
     <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
-    <Link to='/profile'>Profile</Link>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
     {filterError && <div><p>{filterError}</p>

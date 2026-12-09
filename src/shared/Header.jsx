@@ -1,4 +1,5 @@
 import {useAuth} from '../contexts/AuthContext';
+import Navigation from "../shared/Navigation";
 import Logoff from '../features/Logoff';
 
 function Header(){
@@ -6,6 +7,7 @@ function Header(){
   return (
     <>
      <h1>Todo List</h1>
+     <Navigation></Navigation>
       {isAuthenticated ? (<Logoff></Logoff>) : ''}
     </>
     

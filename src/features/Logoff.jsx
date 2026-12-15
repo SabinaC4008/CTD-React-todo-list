@@ -1,7 +1,15 @@
 import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router';
 
 export default function Logon(){
   const {logout} = useAuth();
+  const navigate = useNavigate(); 
   
-  return (<button onClick={logout}>Log Out</button>);
+  async function handleExit() {
+    const data = await logout(); 
+    if (data.success){
+      navigate('/login');
+    }
+  }
+  return (<button onClick={handleExit}>Log Out</button>);
 }

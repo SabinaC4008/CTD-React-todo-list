@@ -13,9 +13,9 @@ export function useAuth() {
 export function AuthProvider({ children }) {
   const [email, setEmail] = useState('');
   const [token, setToken] = useState('');
+  const [name, setName] = useState('');
   
   const login = async (userEmail, password) => {
-    console.log('login entered')
     try{
       const options = {
         method: 'POST', 
@@ -23,16 +23,14 @@ export function AuthProvider({ children }) {
         credentials: 'include', 
         body: JSON.stringify({ email: userEmail, password})
       };
-      console.log(userEmail, password);
       const response = await fetch('/api/users/logon', options);
-      console.log('fetch 1')
       const data = await response.json();
-      console.log(data)
       
       
       if (response.status === 200 && data.email && data.csrfToken) {
         setEmail(data.email);
         setToken(data.csrfToken);
+        setName(data.name);
         return { 
           success: true 
         };
@@ -43,7 +41,6 @@ export function AuthProvider({ children }) {
         };
       }
     } catch (error) {
-      console.log('fetch 2')
       return { 
         success: false, 
         error: 'Network error during login'
@@ -96,6 +93,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: !!token,
     login,
     logout,
+    name,
   };
   
   return (

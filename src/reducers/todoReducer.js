@@ -71,7 +71,6 @@ export function todoReducer(state, action){
 
 
     case TODO_ACTIONS.ADD_TODO_START:
-      console.log(action.todoList)
       return { 
         ...state,
         todoList: action.todoList,  

@@ -1,5 +1,5 @@
 # Intro to CTD-React-Todo-list
-This project is a todo list created during CTD's React Class. It is a website that allows you to keep track of your to-do list. It is a to-do list that is aim at reducing stress and providing an upbeat experience while the user tracks their task with it. This project showcases my exposure and practice in utilizing react features such as state management, hooks, while demonstrating my skills in software design decisions, responsive design and .  
+This project is a todo list created during CTD's React Class. It is a website that allows you to keep track of your to-do list. It is a to-do list that is aim at reducing stress and providing an upbeat experience while the user tracks their task with it. This project showcases my exposure and practice in utilizing react features such as state management, hooks, while demonstrating my skills in software design decisions, responsive design and github workflow.  
 
 # Features
 - Add/Remove Tasks
@@ -15,7 +15,10 @@ This project is a todo list created during CTD's React Class. It is a website th
 - Deployment(coming soon!): Render
 
 # Screenshots 
-![alt text](../asset/image.png)
+![desktop application image 1](../asset/screenshot1.png)
+![desktop application image 2](../asset/screenshot2.png)
+![mobile application image 1](../asset/screenshot3.png)
+![mobile application image 2](../asset/screenshot4.png)
 # Live Demo
 
 # Getting Started
@@ -41,11 +44,18 @@ npm run dev
 ```
 7. Log in and start tracking your tasks! :)
 
-# Available scripts
 # Design decisions explanation
+- Colors: 
+  - Green: Calming effect to reduce stress while user works
+  - Orange and Yellow: Vibrant and Upbeat colors to make productivity more exciting and fun. 
+- Icons: I chose icons that loooked hand draw along with the art use for the login screen because I thought the art and the sketch would make the application feel more welcoming. They break an additional warmth when one might feel a lot of pressure to be productive. 
+
 # Future improvement
+I would like to add deployment and deadlines for the tasks. 
 
 # License information
+MIT License
 
 # Contact information
+See my github profile :)
 

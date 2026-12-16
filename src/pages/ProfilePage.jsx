@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import ErrorLogo from '../assets/error-svgrepo-com.svg'
+import DOMPurify from 'dompurify';
+import errorLogo from '../assets/error-svgrepo-com.svg';
+
+
 
 
 export default function ProfilePage() {
@@ -8,6 +11,7 @@ export default function ProfilePage() {
   const [stats, setStats] = useState({});
   const [error, setError] = useState(''); 
   const [loading, setLoading] = useState(true);
+  const errorLogoIcon = DOMPurify.sanitize(errorLogo);
 
   useEffect(
     () => { //come back to this
@@ -42,7 +46,7 @@ export default function ProfilePage() {
   }, [token])
   return <div className='flex flex-col items-center justify-center text-center gap-3'>
   <h1 className='py-5 my-10 text-4xl font-bold font-serif'>Hello, {name}</h1>
-  {error && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{error}</div>}
+  {error && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={errorLogoIcon} alt="Error Icon" className="w-4 h-4"/>{error}</div>}
   {loading && "Loading..."}
   <h1 className='text-3xl font-bold font-serif underline'>User Stats</h1>
   <ul className='text-left flex flex-col gap-3 text-xl'>

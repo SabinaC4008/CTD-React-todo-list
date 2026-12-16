@@ -8,7 +8,8 @@ import { initialTodoState, TODO_ACTIONS, todoReducer } from '../reducers/todoRed
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useSearchParams } from "react-router"
 import StatusFilter from '../shared/StatusFilter.jsx';
-import ErrorLogo from '../assets/error-svgrepo-com.svg'
+import errorLogo from '../assets/error-svgrepo-com.svg';
+import DOMPurify from 'dompurify';
 
 function TodosPage(){
   const [state, dispatch] = useReducer(todoReducer, initialTodoState); 
@@ -33,6 +34,7 @@ function TodosPage(){
   const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0;
   const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99;
 
+  const errorLogoIcon = DOMPurify.sanitize(errorLogo);
 
   useEffect(
     () => {
@@ -257,7 +259,7 @@ function TodosPage(){
   return (
   <div className='flex flex-col gap-4 items-center justify-center p-4 md:gap-8'>
     {error && <div className='flex flex-row gap-2'>
-      <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{error} hi</div><button onClick={handleDismiss} className=' w-1/2 bg-red-800 rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Dismiss Button</button>
+      <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={errorLogoIcon} alt="Error Icon" className="w-4 h-4"/>{error} hi</div><button onClick={handleDismiss} className=' w-1/2 bg-red-800 rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Dismiss Button</button>
     </div>}
 
     <TodoForm onAddTodo={addTodo} />

@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation} from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
-import Art from '../assets/water_lillies.png'
-import ErrorLogo from '../assets/error-svgrepo-com.svg'
+import loginArt from '../assets/water_lillies.png'
+import DOMPurify from 'dompurify';
+import errorLogo from '../assets/error-svgrepo-com.svg';
+
+
 
 function LoginPage(){
   const [email, setEmail] = useState('');
@@ -13,6 +16,8 @@ function LoginPage(){
   const {login, isAuthenticated} = useAuth();
   const navigate = useNavigate(); 
   const location = useLocation(); 
+  const loginArtPurified = DOMPurify.sanitize(loginArt);
+  const errorLogoIcon = DOMPurify.sanitize(errorLogo);
 
   const from = location.state || '/todos';
 
@@ -41,12 +46,12 @@ function LoginPage(){
   return(
     <div className="h-full w-full py-15 flex flex-col justify-center items-center p-6 text-custom-dark-indigo">
       <form onSubmit={handleSumbit} className=" bg-custom-yellow rounded-2xl border-custom-dark-indigo border-2 overflow-hidden shadow-custom-orange/25 shadow-2xl flex">
-        <img src={Art} alt="Login Art" className='h-full w-5/12 object-cover mask-r-from-97%'/>
-        <div className="w-full justify-content text-lg">
-          <div className="h-full flex flex-col gap-7 p-5 items-center justify-center">
-            {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
+        <img src={loginArtPurified} alt="Login Art" className='min-h-full max-w-5/12 mask-r-from-97%'/>
+        <div className=" w-1/2 justify-content text-lg md:w-auto">
+          <div className=" h-full flex flex-col gap-7 p-5 items-center justify-center">
+            {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={errorLogoIcon} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
 
-            <div className="flex flex-col">
+            <div className="flex flex-col w-4/5 md:w-auto">
               <label htmlFor="email ">Email </label>
               <input 
                 type="text"
@@ -60,7 +65,7 @@ function LoginPage(){
             </div>
               
 
-            <div className="flex flex-col">
+            <div className="flex flex-col w-4/5 md:w-auto">
               <label htmlFor="password">Password </label>
               <input 
                 type="text"

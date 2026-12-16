@@ -102,6 +102,7 @@ function TodosPage(){
     };
 
     const newTodoList = [newTodo, ...todoList]
+    console.log(newTodoList)
     dispatch({
       type: TODO_ACTIONS.ADD_TODO_START,
       todoList:   newTodoList, 
@@ -109,6 +110,7 @@ function TodosPage(){
         todoList: newTodoList
       }
     })
+    console.log(todoList)
    
 
     const response = await fetch(`/api/tasks?page=0&limit=99`, {
@@ -132,7 +134,8 @@ function TodosPage(){
       )
       } else {
         const data = await response.json()
-        
+        console.log(data)
+        console.log(todoList)
         const newTaskList = todoList.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo)
         console.log(newTaskList)
         dispatch({

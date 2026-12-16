@@ -15,10 +15,10 @@ This project is a todo list created during CTD's React Class. It is a website th
 - Deployment(coming soon!): Render
 
 # Screenshots 
-![desktop application image 1](../asset/screenshot1.png)
-![desktop application image 2](../asset/screenshot2.png)
-![mobile application image 1](../asset/screenshot3.png)
-![mobile application image 2](../asset/screenshot4.png)
+![desktop application image 1](src/assets/screenshot1.png)
+![desktop application image 2](src/assets/screenshot1.png)
+![mobile application image 1](src/assets/screenshot1.png)
+![mobile application image 2](src/assets/screenshot1.png)
 # Live Demo
 
 # Getting Started

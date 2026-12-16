@@ -15,7 +15,8 @@ This project is a todo list created during CTD's React Class. It is a website th
 - Deployment(coming soon!): Render
 
 # Screenshots 
-
+![alt text](src/assets/desktop-screeenshot1.png)
+![alt text](src/assets/desktop-screeenshot2.png)
 ![mobile application image 1](src/assets/screenshot3.png)
 ![mobile application image 2](src/assets/screenshot4.png)
 # Live Demo

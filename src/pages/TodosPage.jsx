@@ -8,6 +8,7 @@ import { initialTodoState, TODO_ACTIONS, todoReducer } from '../reducers/todoRed
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useSearchParams } from "react-router"
 import StatusFilter from '../shared/StatusFilter.jsx';
+import ErrorLogo from '../assets/error-svgrepo-com.svg'
 
 function TodosPage(){
   const [state, dispatch] = useReducer(todoReducer, initialTodoState); 
@@ -106,7 +107,7 @@ function TodosPage(){
         todoList: newTodoList
       }
     })
-    //setIsTodoListLoading(true); 
+   
 
     const response = await fetch(`/api/tasks?page=0&limit=99`, {
       method: 'POST',
@@ -137,15 +138,11 @@ function TodosPage(){
             todoList: data, 
           }
         })
-      //setError('Error Has Occurred with Adding Task');
-      //setTodoList(previous => previous.filter(todo => todo.id !== newTodo.id))
+     
 
     }
 
-    
-    //setTodoList(previous => previous.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo))
-    //invalidateCache();
-    //setIsTodoListLoading(false);
+  
   }
 
 
@@ -165,7 +162,7 @@ function TodosPage(){
       }
     })
 
-    //setIsTodoListLoading(true); 
+   
     const response = await fetch(`/api/tasks/${id}`, {
       method: 'PATCH',
       body: JSON.stringify({title: originalTodo.title, isCompleted: !originalTodo.isCompleted}),
@@ -174,8 +171,6 @@ function TodosPage(){
     });
 
      if(!response.ok){
-      //setError('Error Has Occurred with Completing Task');
-      //setTodoList(todoList.map(todo => todo.id == id ? originalTodo : todo));
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR, 
         todoList: originalTodoList,
@@ -191,8 +186,6 @@ function TodosPage(){
       });
     }
 
-    //invalidateCache();
-    //setIsTodoListLoading(false);
   }
 
 
@@ -200,18 +193,17 @@ function TodosPage(){
 
 
   async function updateTodo(editedTodo){
-    const originalTodo = todoList.find(todo => todo.id === editedTodo.id);
     const originalTodoList = todoList; 
 
     const updateTodos = todoList.map(todo => todo.id == editedTodo.id ? editedTodo : todo);
-    //setTodoList(updateTodos);
+
     dispatch({
       type: TODO_ACTIONS.UPDATE_TODO_START, 
       todoList: updateTodos,
     }); 
 
 
-    //setIsTodoListLoading(true); 
+   
     const response = await fetch(`/api/tasks/${editedTodo.id}`, {
       method: 'PATCH',
       body: JSON.stringify({title: editedTodo.title, isCompleted: editedTodo.isCompleted}),
@@ -220,8 +212,6 @@ function TodosPage(){
     });
 
      if(!response.ok){
-      //setError('Error Has Occurred with Updating Task');
-      //setTodoList(todoList.map(todo => todo.id == editedTodo.id ?  originalTodo : todo));
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR, 
         todoList: originalTodoList,
@@ -234,9 +224,6 @@ function TodosPage(){
         type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
       }); 
     }
-    //invalidateCache();
-    //setIsTodoListLoading(false);
-
   }
 
   const handlePageChange = (nextPage) => {
@@ -268,23 +255,25 @@ function TodosPage(){
   }
 
   return (
-  <div className='flex flex-col gap-4 items-center justify-center p-4'>
-    {error && <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>}
-    <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
+  <div className='flex flex-col gap-4 items-center justify-center p-4 md:gap-8'>
+    {error && <div className='flex flex-row gap-2'><div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{error} hi</div><button onClick={handleDismiss} className=' w-1/2 bg-red-800 rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Dismiss Button</button></div>}
+    <TodoForm onAddTodo={addTodo} />
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
     {filterError && <div><p>{filterError}</p>
-      <button onClick={() => {dispatch({
+      <div className='flex flex-col gap-4 md:flex-row md:w-full'>
+        <button onClick={() => {dispatch({
         type: TODO_ACTIONS.CLEAR_FILTER_ERROR
-      });}}>Clear Filter Error</button>
-      <button onClick={handleReset}>Reset Filters</button>
+      });}} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Clear Filter Error</button>
+      <button onClick={handleReset} className='w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Reset Filters</button>
+      </div>
     </div>}
     <StatusFilter />
     <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
-    <TodoForm onAddTodo={addTodo} />
+    <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion} statusFilter={statusFilter}/>
-    <div className='flex flex-row gap-3 w-full'>
-      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0} className=' w-1/2 bg-gray-400 rounded-3xl py-1 px-4 hover:bg-gray-500'>Previous</button>
-      <button type='button' onClick={() => handlePageChange(page + 1)} className=' w-1/2 bg-gray-400 rounded-3xl py-1 px-4 hover:bg-gray-500'>Next</button>
+    <div className='flex flex-row gap-3 w-full md:w-1/4'>
+      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50' >Previous</button>
+      <button type='button' onClick={() => handlePageChange(page + 1)} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Next</button>
     </div>
   </div>
   );

@@ -23,9 +23,9 @@ function TodoForm({onAddTodo}) {
   }
 
   return(
-    <form className='flex flex-col gap-3 pb-8' onSubmit={handleAddTodo}>
+    <form className='min-w-screen flex flex-col gap-3 pt-8 md:pb-8 lg:pb-16 md:min-w-1/2 lg:min-w-1/3' onSubmit={handleAddTodo}>
       <TextInputWithLabel labelText={"Todo"} ref={inputRef} value={workingTodoTitle} onChange={handleInputValueChange} elementId={"todoTitle"}/>
-      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)} className='bg-custom-teal rounded-3xl py-1 px-4'>Add Todo</button>
+      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)} className='bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50'>Add Todo</button>
     </form>
   );
 }

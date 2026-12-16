@@ -9,6 +9,7 @@ function TextInputWithLabel({elementId, ref, onChange, labelText, value}){
         onChange={onChange}
         value={value}
         className="border border-custom-dark-indigo rounded-xl px-4 py-1"
+        maxlength="40"
       />
     </div>
   );

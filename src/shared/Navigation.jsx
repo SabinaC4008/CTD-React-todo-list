@@ -6,7 +6,7 @@ export default function Navigation(){
 
   function navLinkStyle(element){
     if (element.isActive){
-      return "font-extrabold text-custom-yellow bg-custom-orange rounded-4xl px-8 py-1";
+      return "bg-custom-yellow rounded-4xl px-8 py-1 border-2";
     } else {
       return "no-underline";
     }

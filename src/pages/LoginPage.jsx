@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation} from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import Art from '../assets/water_lillies.png'
-import ErrorImage from '../assets/error-svgrepo-com.svg'
+import ErrorLogo from '../assets/error-svgrepo-com.svg'
 
 function LoginPage(){
   const [email, setEmail] = useState('');
@@ -44,7 +44,7 @@ function LoginPage(){
         <img src={Art} alt="Login Art" className='h-full w-5/12 object-cover mask-r-from-97%'/>
         <div className="w-full justify-content text-lg">
           <div className="flex flex-col gap-7 p-5 items-center justify-center">
-            {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorImage} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
+            {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
 
             <div className="flex flex-col">
               <label htmlFor="email ">Email </label>
@@ -53,6 +53,7 @@ function LoginPage(){
                 id="email"
                 onChange={(event) => setEmail(event.target.value)}
                 value={email}
+                maxlength="40"
                 required
                 className="border border-custom-dark-indigo rounded-xl px-4 py-1"
               />
@@ -66,13 +67,14 @@ function LoginPage(){
                 id="password"
                 onChange={(event) => setPassword(event.target.value)}
                 value={password}
+                maxlength="40"
                 required
                 className="border border-custom-dark-indigo rounded-xl px-4 py-1"
               />
             </div>
 
             <div className="w-full flex justify-center px-2">
-              <button className="rounded-2xl bg-custom-teal px-6 py-1 text-white" type="sumbit" disabled={isLoggingOn}>{isLoggingOn ? ('Logging On'): ('Log In')}</button>
+              <button className="rounded-2xl bg-custom-teal px-6 py-1 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50" type="sumbit" disabled={isLoggingOn}>{isLoggingOn ? ('Logging On'): ('Log In')}</button>
             </div>
           </div>
         </div>

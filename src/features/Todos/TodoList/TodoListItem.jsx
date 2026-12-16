@@ -27,8 +27,8 @@ function TodoListItem ({todo, onCompleteTodo, onUpdateTodo}) {
       <form onSubmit={handleUpdate}>
         {isEditing ? (<div className="flex flex-col gap-2">
         <TextInputWithLabel value={workingTitle} onChange={handleEdit}/>
-        <button type='button' onClick={handleCancel} className="text-center bg-custom-teal rounded-3xl px-8 py-1">Cancel</button>
-        <button type='button' onClick={handleUpdate} disabled={!isValidTodoTitle(workingTitle)} className="text-center bg-custom-teal rounded-3xl px-8 py-1">Update</button>
+        <button type='button' onClick={handleCancel} className="border-2 text-center bg-custom-teal rounded-3xl hover:bg-custom-yellow px-8 py-1">Cancel</button>
+        <button type='button' onClick={handleUpdate} disabled={!isValidTodoTitle(workingTitle)} className="text-center border-2 bg-custom-teal rounded-3xl px-8 py-1 hover:bg-custom-yellow disabled:bg-custom-teal/50">Update</button>
         </div>):
         (<div className="flex flex-row gap-2">
           <label>

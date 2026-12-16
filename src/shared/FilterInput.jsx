@@ -8,7 +8,7 @@ export default function FilterInput({filterTerm, onFilterChange}){
           value={filterTerm}
           onChange={(event) => {onFilterChange(event.target.value)}}
           placeholder='Search by title...'
-          maxlength="40"
+          maxLength="40"
           className="border border-custom-dark-indigo rounded-xl px-4 py-1"
         />
       </label>

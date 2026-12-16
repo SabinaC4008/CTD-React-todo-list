@@ -47,7 +47,7 @@ function LoginPage(){
     <div className="h-full w-full py-15 flex flex-col justify-center items-center p-6 text-custom-dark-indigo">
       <form onSubmit={handleSumbit} className=" bg-custom-yellow rounded-2xl border-custom-dark-indigo border-2 overflow-hidden shadow-custom-orange/25 shadow-2xl flex">
         <img src={loginArtPurified} alt="Login Art" className='min-h-full max-w-5/12 mask-r-from-97%'/>
-        <div className=" w-1/2 justify-content text-lg md:w-auto">
+        <div className=" w-1/2 justify-content text-lg md:w-full">
           <div className=" h-full flex flex-col gap-7 p-5 items-center justify-center">
             {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={errorLogoIcon} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
 
@@ -58,7 +58,7 @@ function LoginPage(){
                 id="email"
                 onChange={(event) => setEmail(event.target.value)}
                 value={email}
-                maxlength="40"
+                maxLength="40"
                 required
                 className="border border-custom-dark-indigo rounded-xl px-4 py-1"
               />
@@ -72,7 +72,7 @@ function LoginPage(){
                 id="password"
                 onChange={(event) => setPassword(event.target.value)}
                 value={password}
-                maxlength="40"
+                maxLength="40"
                 required
                 className="border border-custom-dark-indigo rounded-xl px-4 py-1"
               />

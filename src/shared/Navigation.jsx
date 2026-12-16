@@ -6,24 +6,24 @@ export default function Navigation(){
 
   function navLinkStyle(element){
     if (element.isActive){
-      return {fontWeight: "bold", color: "#a17205"};
+      return "bg-custom-yellow rounded-4xl px-8 py-1 border-2";
     } else {
-      return {textDecoration: "none"}
+      return "no-underline";
     }
   }
 
   return (
-  <>
+  <div className="flex justify-center pt-1 py-3 sm:pt-3 sm:py-5">
     <nav>
-      <ul style={{listStyle: 'none', display: 'flex', gap: '1rem', padding: 0}}>
-        <li><NavLink to="/about" style={(isActive) => navLinkStyle(isActive)}>About</NavLink></li>
+      <ul className= "flex flex-col items-center justify-center gap-4 list-none sm:flex-row sm:gap-15">
+        <li><NavLink to="/about" className={(isActive) => navLinkStyle(isActive)}>About</NavLink></li>
         {isAuthenticated ? 
         ( <>
-            <li><NavLink to="/todos" style={(isActive) => navLinkStyle(isActive)}>Todos</NavLink></li>
-            <li><NavLink to="/profile" style={(isActive) => navLinkStyle(isActive)}>Profile</NavLink></li>
+            <li><NavLink to="/todos" className={(isActive) => navLinkStyle(isActive)}>Todos</NavLink></li>
+            <li><NavLink to="/profile" className={(isActive) => navLinkStyle(isActive)}>Profile</NavLink></li>
           </>
-        ) : (<li><NavLink to="/login" style={(isActive) => navLinkStyle(isActive)}>Login</NavLink></li>)}
+        ) : (<li><NavLink to="/login" className={(isActive) => navLinkStyle(isActive)}>Account</NavLink></li>)}
       </ul>
     </nav>
-  </>);
+  </div>);
 }

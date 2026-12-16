@@ -22,12 +22,13 @@ export default function StatusFilter() {
   };
 
   return (
-    <div>
+    <div className="flex flex-row gap-2">
       <label htmlFor='statusFilter'>Show:</label>
-      <select
+      <select 
         id='statusFilter'
         value={currentStatus}
-        onChange={(e) => handleStatusChange(e.target.value)}
+        onChange={(e) => handleStatusChange(e.target.value)} 
+        className="border border-custom-dark-indigo rounded-xl px-4 py-1"
       >
         <option value='all'>All Todos</option>
         <option value='active'>Active Todos</option>

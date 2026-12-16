@@ -15,10 +15,9 @@ This project is a todo list created during CTD's React Class. It is a website th
 - Deployment(coming soon!): Render
 
 # Screenshots 
-![desktop application image 1](src/assets/screenshot1.png)
-![desktop application image 2](src/assets/screenshot1.png)
-![mobile application image 1](src/assets/screenshot1.png)
-![mobile application image 2](src/assets/screenshot1.png)
+
+![mobile application image 1](src/assets/screenshot3.png)
+![mobile application image 2](src/assets/screenshot4.png)
 # Live Demo
 
 # Getting Started
@@ -43,6 +42,11 @@ npm install
 npm run dev
 ```
 7. Log in and start tracking your tasks! :)
+
+# Available Scripts
+- npm run dev: starts your development environment and server
+- npm run build: builds you application so you can check that it comes together properly
+- npm run preview: allows you to locally test the build production code 
 
 # Design decisions explanation
 - Colors: 

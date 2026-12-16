@@ -136,7 +136,7 @@ function TodosPage(){
         const data = await response.json()
         console.log(data)
         console.log(todoList)
-        const newTaskList = todoList.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo)
+        const newTaskList = newTodoList.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo)
         console.log(newTaskList)
         dispatch({
           type: TODO_ACTIONS.ADD_TODO_SUCCESS, 

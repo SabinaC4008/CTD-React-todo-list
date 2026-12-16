@@ -132,10 +132,12 @@ function TodosPage(){
       )
       } else {
         const data = await response.json()
-
+        
+        const newTaskList = todoList.map(todo => todo.id === newTodo.id ? {...todo, id : data.id} : todo)
+        console.log(newTaskList)
         dispatch({
           type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
-          todoList: data.tasks,
+          todoList: newTaskList,
           payload: {
             todoList: data, 
           }

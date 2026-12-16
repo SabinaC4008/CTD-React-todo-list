@@ -68,7 +68,7 @@ function LoginPage(){
             <div className="flex flex-col w-4/5 md:w-auto">
               <label htmlFor="password">Password </label>
               <input 
-                type="text"
+                type="password"
                 id="password"
                 onChange={(event) => setPassword(event.target.value)}
                 value={password}

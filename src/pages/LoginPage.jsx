@@ -39,11 +39,11 @@ function LoginPage(){
   }
 
   return(
-    <div className="h-full w-full py-15 flex justify-center p-6 text-custom-dark-indigo">
+    <div className="h-full w-full py-15 flex flex-col justify-center items-center p-6 text-custom-dark-indigo">
       <form onSubmit={handleSumbit} className=" bg-custom-yellow rounded-2xl border-custom-dark-indigo border-2 overflow-hidden shadow-custom-orange/25 shadow-2xl flex">
         <img src={Art} alt="Login Art" className='h-full w-5/12 object-cover mask-r-from-97%'/>
         <div className="w-full justify-content text-lg">
-          <div className="flex flex-col gap-7 p-5 items-center justify-center">
+          <div className="h-full flex flex-col gap-7 p-5 items-center justify-center">
             {authError && <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{authError}</div>}
 
             <div className="flex flex-col">

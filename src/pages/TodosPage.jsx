@@ -256,24 +256,49 @@ function TodosPage(){
 
   return (
   <div className='flex flex-col gap-4 items-center justify-center p-4 md:gap-8'>
-    {error && <div className='flex flex-row gap-2'><div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{error} hi</div><button onClick={handleDismiss} className=' w-1/2 bg-red-800 rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Dismiss Button</button></div>}
+    {error && <div className='flex flex-row gap-2'>
+      <div className="mt-5 bg-red-700 border-2 py-1 px-5 rounded-2xl text-lg flex flex-row gap-2"><img src={ErrorLogo} alt="Error Icon" className="w-4 h-4"/>{error} hi</div><button onClick={handleDismiss} className=' w-1/2 bg-red-800 rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Dismiss Button</button>
+    </div>}
+
     <TodoForm onAddTodo={addTodo} />
-    <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
+
+    <SortBy sortBy={sortBy} sortDirection={sortDirection} 
+    onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} 
+    onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} 
+    />
+
     {filterError && <div><p>{filterError}</p>
       <div className='flex flex-col gap-4 md:flex-row md:w-full'>
+
         <button onClick={() => {dispatch({
-        type: TODO_ACTIONS.CLEAR_FILTER_ERROR
-      });}} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Clear Filter Error</button>
-      <button onClick={handleReset} className='w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Reset Filters</button>
+          type: TODO_ACTIONS.CLEAR_FILTER_ERROR
+          });}} 
+          className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>
+          Clear Filter Error
+        </button>
+
+        <button 
+          onClick={handleReset} 
+          className='w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>
+          Reset Filters
+        </button>
       </div>
     </div>}
     <StatusFilter />
     <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
+
+    {/*Start of List*/}
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion} statusFilter={statusFilter}/>
     <div className='flex flex-row gap-3 w-full md:w-1/4'>
-      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50' >Previous</button>
-      <button type='button' onClick={() => handlePageChange(page + 1)} className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>Next</button>
+      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0} 
+        className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50' >
+        Previous
+      </button>
+      <button type='button' onClick={() => handlePageChange(page + 1)} 
+        className=' w-1/2 bg-custom-teal rounded-3xl py-1 px-4 border-2 hover:bg-custom-yellow'>
+        Next
+      </button>
     </div>
   </div>
   );

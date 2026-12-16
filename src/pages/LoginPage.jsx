@@ -74,7 +74,12 @@ function LoginPage(){
             </div>
 
             <div className="w-full flex justify-center px-2">
-              <button className="rounded-2xl bg-custom-teal px-6 py-1 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50" type="sumbit" disabled={isLoggingOn}>{isLoggingOn ? ('Logging On'): ('Log In')}</button>
+              <button 
+                className="rounded-2xl bg-custom-teal px-6 py-1 border-2 hover:bg-custom-yellow disabled:bg-custom-teal/50" 
+                type="sumbit" 
+                disabled={isLoggingOn}>
+                {isLoggingOn ? ('Logging On'): ('Log In')}
+              </button>
             </div>
           </div>
         </div>

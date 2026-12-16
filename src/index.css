@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --color-custom-teal: #216656;
+  --color-custom-yellow: #d7d2ae; 
+  --color-custom-orange: #d2764b; 
+  --color-custom-dark-indigo: #3A405A; 
+}

@@ -33,12 +33,13 @@ function TodoList ({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusF
   };
 
   return (
-    <>
-    {(filteredTodoList.todos).length == 0 ? <p>{getEmptyMessage()}</p> : (
-      <ul>
-        {filteredTodoList.todos.map(todo => <TodoListItem key={todo.id} todo={todo} onCompleteTodo={onCompleteTodo} onUpdateTodo={onUpdateTodo} />)}
-      </ul>)}
-    </>
+    <div className="border rounded-2xl border-custom-dark-indigo p-3 w-full">
+      <h1 className="text-3xl font-bold font-serif underline text-center pb-3 md:text-4xl">Tasks</h1>
+      {(filteredTodoList.todos).length == 0 ? <p className="text-center">{getEmptyMessage()}</p> : (
+        <ul className="flex flex-col gap-3 md:gap-6">
+          {filteredTodoList.todos.map(todo => <TodoListItem key={todo.id} todo={todo} onCompleteTodo={onCompleteTodo} onUpdateTodo={onUpdateTodo} />)}
+        </ul>)}
+    </div>
   );
 }
 

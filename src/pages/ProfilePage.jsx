@@ -39,16 +39,16 @@ export default function ProfilePage() {
         }
       })();
   }, [token])
-  return <>
-  <h1>Hello, {name}</h1>
+  return <div className='flex flex-col items-center justify-center text-center gap-3'>
+  <h1 className='py-5 my-10 text-4xl font-bold font-serif'>Hello, {name}</h1>
   {error}
   {loading && "Loading..."}
-  <h1>User Stats</h1>
-  <ul>
+  <h1 className='text-3xl font-bold font-serif underline'>User Stats</h1>
+  <ul className='text-left flex flex-col gap-3 text-xl'>
     <li>Total: {stats.total} </li>
     <li>Completed: {stats.completed} </li>
     <li>Active: {stats.active} </li>
     {stats.total > 0 && <li>Completed Percentage: {(stats.completed/stats.total).toFixed(2) * 100} %</li>}
   </ul>
-  </>
+  </div>
 }

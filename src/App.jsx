@@ -14,7 +14,7 @@ import RequireAuth from './componens/RequireAuth';
 
 function App() {
   return (
-    <div>
+    <div className='text-xl bg-custom-orange w-full h-full min-h-screen font-mono'>
       <Header/>
       <Routes>
         <Route index element={<HomePage />}></Route>

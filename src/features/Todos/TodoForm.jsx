@@ -23,9 +23,9 @@ function TodoForm({onAddTodo}) {
   }
 
   return(
-    <form onSubmit={handleAddTodo}>
+    <form className='flex flex-col gap-3 pb-8' onSubmit={handleAddTodo}>
       <TextInputWithLabel labelText={"Todo"} ref={inputRef} value={workingTodoTitle} onChange={handleInputValueChange} elementId={"todoTitle"}/>
-      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)}>Add Todo</button>
+      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)} className='bg-custom-teal rounded-3xl py-1 px-4'>Add Todo</button>
     </form>
   );
 }

@@ -1,7 +1,8 @@
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router';
+import LogoffLogo from '../assets/logout.svg'
 
-export default function Logon(){
+export default function Logoff(){
   const {logout} = useAuth();
   const navigate = useNavigate(); 
   
@@ -11,5 +12,5 @@ export default function Logon(){
       navigate('/login');
     }
   }
-  return (<button onClick={handleExit}>Log Out</button>);
+  return (<button onClick={handleExit} className='flex items-center justify-center text-center bg-custom-yellow rounded-3xl px-8 py-1 hover:bg-custom-yellow'><img src={LogoffLogo} alt="React Logo" className='h-9 w-9 pl-2'/>Log Out</button>);
 }

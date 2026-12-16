@@ -85,7 +85,7 @@ function TodosPage(){
         })();
       }
 
-    }, [token, sortBy, sortDirection, debouncedFilterTerm]);
+    }, [token, sortBy, sortDirection, debouncedFilterTerm, limit, page]);
 
 
 
@@ -268,8 +268,8 @@ function TodosPage(){
   }
 
   return (
-  <>
-    <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>
+  <div className='flex flex-col gap-4 items-center justify-center p-4'>
+    {error && <div>{error}<button onClick={handleDismiss}>Dismiss Button</button></div>}
     <div>{isTodoListLoading ? 'Task List is loading...' : ''}</div>
     <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: event.target.value, newSortDirection: sortDirection});}} onSortDirectionChange={(event) => {dispatch({type: TODO_ACTIONS.SET_SORT, newSortBy: sortBy, newSortDirection: event.target.value});}} />
     {filterError && <div><p>{filterError}</p>
@@ -282,11 +282,11 @@ function TodosPage(){
     <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
     <TodoForm onAddTodo={addTodo} />
     <TodoList todoList={todoList} onCompleteTodo = {completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion} statusFilter={statusFilter}/>
-    <div>
-      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0}>Previous</button>
-      <button type='button' onClick={() => handlePageChange(page + 1)}>Next</button>
+    <div className='flex flex-row gap-3 w-full'>
+      <button type='button' onClick={() => handlePageChange(page - 1)} disabled={page === 0} className=' w-1/2 bg-gray-400 rounded-3xl py-1 px-4 hover:bg-gray-500'>Previous</button>
+      <button type='button' onClick={() => handlePageChange(page + 1)} className=' w-1/2 bg-gray-400 rounded-3xl py-1 px-4 hover:bg-gray-500'>Next</button>
     </div>
-  </>
+  </div>
   );
 }
 
